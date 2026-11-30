@@ -1,0 +1,14 @@
+# The deployable web app lives in nexus-ai/frontend (React + Vite).
+[build]
+  base = "nexus-ai/frontend"
+  command = "npm ci --include=dev && npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Single-page app fallback so deep links and refreshes load index.html.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
