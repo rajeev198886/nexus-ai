@@ -1,0 +1,17 @@
+services:
+  mongo:
+    image: mongo:7
+    volumes: [mongo_data:/data/db]
+  backend:
+    build: ./backend
+    env_file: .env
+    environment:
+      MONGO_URI: mongodb://mongo:27017
+      CORS_ORIGINS: http://localhost:8080
+    depends_on: [mongo]
+    volumes: [reports:/app/data/reports]
+  frontend:
+    build: ./frontend
+    ports: ["8080:80"]
+    depends_on: [backend]
+volumes: { mongo_data: {}, reports: {} }
